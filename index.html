@@ -2,8 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grand Prix 3D</title>
-<meta name="claude:search" content="A 3D Formula 1 style racing game. Drive an open-wheel car against five rivals on a winding circuit, with a main menu, pit lane qualifying, a starting grid, cockpit camera, engine sound, DRS and ERS, damage and penalties, a ghost car, night racing, time trial, safety car, a settings menu, movable touch controls, crowds and polished graphics, sunny, overcast, rain and changeable weather, tyre choices, pit stops, several camera views, lap times and race position. Works with keyboard or touch.">
+<meta name="theme-color" content="#101b2d">
 <link rel="stylesheet" href="css/styles.css"></head><body>
+<div id="boot-error" role="alert"><b>3D could not start</b><p></p></div>
 <div id="hud">Grand Prix 3D</div>
 <div id="view"><div id="menu"><div id="home"><div id="logo">GRAND PRIX<b>3D</b></div><p id="tag">Qualify. Race. Win.</p><div id="hbtn"><button class="big" id="hq">Quick race</button><button class="big alt" id="hqr">Qualifying + race</button><button class="big alt" id="ht">Time trial</button><button class="big alt" id="hr">Race setup</button></div><div id="hs"><button id="hset">Settings</button><button id="hhow">How to play</button><button id="hfs">Full screen</button></div><div id="panel"></div><div id="stats"></div></div><div id="card"><button id="back">Back</button><h1>Race setup</h1><section><h3>Race</h3>
 <label>Laps <select id="laps"><option>3</option><option selected>5</option><option>8</option></select> Rivals <select id="diff"><option value=".85">Easy</option><option value="1" selected>Normal</option><option value="1.12">Hard</option></select></label>
@@ -13,5 +14,5 @@
 ↑ gas, ↓ brake, ← → steer (or WASD)
 Tap or press Enter to start</div></div>
 <div id="pad"><div><button id="L" aria-label="Steer left">◀</button><button id="R" aria-label="Steer right">▶</button></div><div id="mid"><button id="D">DRS</button><button id="E">ERS</button></div><div><button id="B">Brake</button><button id="G">Gas</button></div><div id="ST"><i id="STk"></i></div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="vendor/three.min.js"></script>
 <script src="js/main.js"></script></body></html>
