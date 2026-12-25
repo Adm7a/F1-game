@@ -77,25 +77,7 @@ function buildCar(g,c){const K='#15171c',num=Math.max(0,teams.indexOf(c)+1);
   const sx2=x>0?1:-1;bar([sx2*.4,.5,z+.3],[x,r,z],.04,K,g);bar([sx2*.4,.38,z-.3],[x,r,z],.04,K,g);
   (g.userData.wheels=g.userData.wheels||[]).push({sp,sg,r,front:z>0})}
  if(num){const cn=document.createElement('canvas');cn.width=cn.height=64;const q=cn.getContext('2d');q.fillStyle='#ffffff';q.beginPath();q.arc(32,32,30,0,7);q.fill();q.fillStyle='#111111';q.font='bold 40px system-ui';q.textAlign='center';q.textBaseline='middle';q.fillText(num,32,35);const dd=new T.Mesh(new T.PlaneGeometry(.5,.5),new T.MeshBasicMaterial({map:new T.CanvasTexture(cn),transparent:true}));dd.rotation.x=-Math.PI/2;dd.position.set(0,.945,.95);g.add(dd)}}
-function buildCarOld(g,c){const K='#15171c',nose=new T.ConeGeometry(.3,2.2,10);nose.rotateX(Math.PI/2);
- box(1.9,.08,3.9,K,0,.3,.3,g);box(.75,.5,2.6,c,0,.62,.1,g);mesh(nose,c,0,.58,2.5,g);
- for(const x of[-.62,.62]){box(.55,.5,1.7,c,x,.62,-.5,g);box(.5,.3,.12,K,x,.62,.4,g)}
- box(.45,.6,1.7,c,0,1.0,-.9,g);box(.3,.3,.35,K,0,1.45,-.35,g);box(.74,.02,.8,'#ffffff',0,.88,1.1,g);
- g.userData.hel=[mesh(new T.SphereGeometry(.28,12,10),'#f2f2f2',0,.98,.35,g),box(.3,.1,.2,'#101820',0,1.02,.58,g)];
- halo(g,K,c);addShadow(g);
- box(2.3,.07,.7,c,0,.28,3.2,g);box(2.1,.05,.35,K,0,.4,3.15,g);for(const x of[-1.15,1.15])box(.07,.3,.8,K,x,.38,3.2,g);
- box(1.9,.08,.6,K,0,1.5,-2,g);box(1.9,.06,.35,c,0,1.7,-2.05,g);for(const x of[-.95,.95])box(.06,.75,.9,c,x,1.4,-2,g);
- box(.12,.7,.25,K,0,1.1,-1.9,g);box(1.2,.05,.4,K,0,.55,-2.3,g);
- for(const[x,z,r,w]of[[-1.12,1.9,.55,1],[1.12,1.9,.55,1],[-1.15,-1.5,.6,1.25],[1.15,-1.5,.6,1.25]]){const sg=new T.Group();sg.position.set(x,r,z);g.add(sg);const sp=new T.Group();sp.scale.set(w,r/.55,r/.55);sg.add(sp);mesh(tyre,K,0,0,0,sp);mesh(rim,'#c8ccd6',0,0,0,sp);for(let q=0;q<3;q++){const s=box(.7,.09,.9,'#2b2f3a',0,0,0,sp);s.rotation.x=q*Math.PI/3}for(let q=0;q<4;q++){const a=q*Math.PI/2,m=box(.64,.12,.2,q%2?'#e8c53a':'#f2f2f2',0,0,0,sp);m.position.set(0,Math.cos(a)*.55,Math.sin(a)*.55);m.rotation.x=a}box(.75,.05,.05,'#333333',x>0?.75:-.75,.5,z,g);(g.userData.wheels=g.userData.wheels||[]).push({sp,sg,r,front:z>0})}}
 function car(c){const g=new T.Group();buildCar(g,c);g.traverse(o=>{if(o.isMesh&&o.geometry!==shadowGeo&&o.geometry!==rlGeo)o.castShadow=true});scene.add(g);return g}
-function carOld(c){const g=new T.Group();
- box(1,.5,3.2,c,0,.6,0,g);box(.5,.3,1.6,c,0,.5,2.2,g);box(2.4,.12,.6,c,0,.35,3,g);
- for(const x of[-.75,.75])box(.6,.45,1.6,c,x,.55,-.3,g);
- box(.45,.7,1,c,0,1.1,-.8,g);box(2,.15,.7,'#15171c',0,1.45,-1.85,g);
- for(const x of[-.9,.9])box(.1,.9,.7,c,x,1.05,-1.85,g);
- mesh(new T.SphereGeometry(.32,10,8),'#ffffff',0,1.05,.2,g);
- for(const x of[-1.25,1.25])for(const z of[-1.4,1.8])mesh(tyre,'#15171c',x,.55,z,g);
- scene.add(g);return g}
 const crew=[],teams=['#e10600','#1e66ff','#ff8700','#00b39f','#f5d000','#8b3fd1'];
 function person(c,x,z){const g=new T.Group();box(.5,.8,.35,'#22252d',0,.4,0,g);box(.7,.8,.45,c,0,1.2,0,g);mesh(new T.SphereGeometry(.28,8,6),c,0,1.9,0,g);g.position.set(x,0,z);scene.add(g);return g}
 box(8,.06,190,'#62666f',-14,0,95);function seg(ax,az,bx,bz,w,c){const dx=bx-ax,dz=bz-az,m=box(w,.06,Math.hypot(dx,dz),c,(ax+bx)/2,0,(az+bz)/2);m.rotation.y=Math.atan2(dx,dz)}

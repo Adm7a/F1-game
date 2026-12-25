@@ -1,9 +1,8 @@
 #!/bin/sh
-# Optional: download Three.js r128 locally so the game also works offline.
-# Needs network access. After running, change the <script src="https://cdnjs..."> tag in
-# index.html to: <script src="vendor/three.min.js"></script>
+# Refresh the locally vendored Three.js r128 bundle used by index.html.
+# Needs network access. The game already ships with vendor/three.min.js.
 set -e
 cd "$(dirname "$0")/.."
 mkdir -p vendor
-curl -L -o vendor/three.min.js https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
+curl -fsSL -o vendor/three.min.js https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
 echo "Saved vendor/three.min.js"
