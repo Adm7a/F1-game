@@ -1,0 +1,14 @@
+{
+  "name": "grand-prix-3d",
+  "version": "1.0.0",
+  "description": "Grand Prix 3D: a browser-based 3D Formula 1 style racing game (Three.js r128, no build step).",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes http-server . -p 8080 -c-1",
+    "start:py": "python3 -m http.server 8080",
+    "build:single": "python3 scripts/build_single.py",
+    "verify": "python3 scripts/build_single.py --check",
+    "check:js": "node --check js/main.js",
+    "vendor:three": "sh scripts/vendor_three.sh"
+  }
+}
