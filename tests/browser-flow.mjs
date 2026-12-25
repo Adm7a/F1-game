@@ -141,7 +141,7 @@ try {
   await phone.waitForSelector('#hq', { state: 'visible' });
   await phone.click('#hq');
   await phone.waitForFunction("getComputedStyle(document.querySelector('#menu')).display === 'none'");
-  assert.equal(await phoneValue(phone, "S.q"), 0, 'coarse pointer defaults to Low quality');
+  assert.equal(await pageValue(phone, "S.q"), 0, 'coarse pointer defaults to Low quality');
   assert.equal(await phone.locator('#hud').isVisible(), false, 'top HUD should stay hidden in portrait');
   const controls = await phone.evaluate(() => {
     const ids = ['L', 'R', 'D', 'E', 'B', 'G'];
