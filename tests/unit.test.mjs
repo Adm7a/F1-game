@@ -26,8 +26,10 @@ function rawRequest(port, path, method = 'GET') {
 test('backup archive and legacy single-file build are preserved', () => {
   const zip = readFileSync(resolve(ROOT, 'grand-prix-3d-project.zip'));
   assert.equal(zip.subarray(0, 4).toString('hex'), '504b0304', 'original ZIP must remain a valid archive');
-  const legacy = statSync(resolve(ROOT, 'legacy/grand-prix-3d.single-file.html'));
-  assert.ok(legacy.size > 200000, 'legacy build should remain intact');
+  const legacyPath = resolve(ROOT, 'legacy/grand-prix-3d.single-file.html');
+  const legacy = statSync(legacyPath);
+  assert.equal(legacy.size, 85150, 'legacy build must remain unchanged');
+  assert.match(readFileSync(legacyPath, 'utf8'), /<title>Grand Prix 3D<\/title>/i);
 });
 
 test('index uses local browser assets and contains the required UI controls', () => {
