@@ -57,7 +57,7 @@ test('core regression guards in main.js are present', () => {
 
 test('static server serves only browser files and rejects unsafe requests', async () => {
   const server = createStaticServer();
-  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  await new Promise((r) => server.listen(0, '0.0.0.0', r));
   const { port } = server.address();
   try {
     const index = await rawRequest(port, '/');
