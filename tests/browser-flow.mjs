@@ -73,12 +73,19 @@ try {
   assert.equal(await page.locator('#pad').isVisible(), true, 'touch controls container is available');
   assert.equal(await page.locator('#ui').isVisible(), true, 'race HUD should be visible');
 
-  await page.waitForFunction("state === 'play'", null, { timeout: 22000 });
+  // Confirm the countdown loop is ticking. The physics uses a 40 ms clamped step,
+  // which is deliberately slow under headless software WebGL, so fast-forward
+  // only the remaining countdown value after proving it advances.
+  const startCount = await pageValue(page, 'count');
+  await page.waitForFunction(`count < ${startCount - 0.01}`, null, { timeout: 8000 });
+  await page.evaluate(() => { Function('count = 0.02')(); });
+  await page.waitForFunction("state === 'play'", null, { timeout: 8000 });
   assert.equal(await page.locator('#msg').isVisible(), false, 'countdown message should clear when racing');
 
   // Drive: hold throttle until speed rises and race clock advances.
   await page.keyboard.down('ArrowUp');
-  await page.waitForTimeout(1800);
+  await page.waitForFunction('speed > 1', null, { timeout: 10000 });
+  await page.waitForTimeout(600);
   await page.keyboard.up('ArrowUp');
   const driven = await pageValue(page, "({state,speed,clock,prog})");
   assert.ok(driven.speed > 1, `car should accelerate (speed=${driven.speed})`);
