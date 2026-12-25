@@ -110,7 +110,7 @@ try {
   assert.equal(await pageValue(page, "paused"), false);
   assert.equal(await pageValue(page, "uPause"), false);
   assert.equal(await pageValue(page, "state"), 'play');
-  await page.waitForTimeout(500);
+  await page.waitForFunction(`clock > ${driven.clock}`, null, { timeout: 10000 });
   const resumedClock = await pageValue(page, "clock");
   assert.ok(resumedClock > driven.clock, 'race simulation must resume after closing pit modal');
 
