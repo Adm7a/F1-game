@@ -35,7 +35,7 @@ const executablePath = [
 
 const { chromium } = await loadPlaywright();
 const server = createStaticServer();
-await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+await new Promise((resolve) => server.listen(0, '0.0.0.0', resolve));
 const baseUrl = `http://127.0.0.1:${server.address().port}/`;
 const browser = await chromium.launch({
   headless: true,
